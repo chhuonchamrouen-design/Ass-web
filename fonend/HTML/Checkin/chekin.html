@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickBite Roeunsmost — Good Food Delivered To Your Door</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (Editorial Serif), Inter (Clean Sans), Caveat (Handwritten Accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 for Crisp Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF6EE',
+              200: '#F4EDE0',
+              300: '#EADCC6',
+            },
+            amberbrand: {
+              400: '#F0B64D',
+              500: '#E8A838',
+              600: '#D99326',
+              700: '#B87818',
+            },
+            espresso: {
+              800: '#2E2721',
+              900: '#26201B',
+              950: '#1D1814',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -5px rgba(38, 32, 27, 0.06)',
+            card: '0 4px 20px -2px rgba(38, 32, 27, 0.05)',
+            float: '0 20px 45px -10px rgba(38, 32, 27, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6EE;
+      color: #26201B;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8C9B4;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E8A838;
+    }
+
+    /* Smooth drawer & modal transitions */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Pulse ring for live delivery courier pin */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+    .pulse-pin::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background-color: #E8A838;
+      animation: pulse-ring 1.8s infinite;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amberbrand-500 selection:text-white">
+
+  <!-- ==================== TOAST NOTIFICATION BANNER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2"></div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-cream-100/95 backdrop-blur-md border-b border-cream-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Left: Logo + Brand Name -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-full bg-espresso-900 flex items-center justify-center text-amberbrand-500 shadow-sm group-hover:bg-amberbrand-500 group-hover:text-espresso-900 transition-colors duration-200">
+            <i class="fa-solid fa-utensils text-base"></i>
+          </div>
+          <span class="font-serif font-bold text-lg sm:text-xl tracking-tight text-espresso-900">
+            QuickBite <span class="text-amberbrand-600">Roeunsmost</span>
+          </span>
+        </a>
+
+        <!-- Center: Navigation Links (Categories Removed) -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-espresso-800/80">
+          <a href="#home" class="nav-link relative text-espresso-900 font-semibold py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-0.5 after:bg-amberbrand-500 after:rounded-full">
+            Home
+          </a>
+          <a href="#restaurants" class="nav-link hover:text-espresso-900 transition-colors py-1">
+            Restaurants
+          </a>
+          <a href="#about" class="nav-link hover:text-espresso-900 transition-colors py-1">
+            About
+          </a>
+          <a href="#contact" class="nav-link hover:text-espresso-900 transition-colors py-1">
+            Contact
+          </a>
+        </nav>
+
+        <!-- Right: Utility Action Icons -->
+        <div class="flex items-center gap-1.5 sm:gap-3">
+          <!-- Quick Search Toggle -->
+          <button onclick="toggleSearchBar()" aria-label="Search restaurants" class="w-10 h-10 rounded-full hover:bg-cream-200/80 flex items-center justify-center text-espresso-900 transition-colors">
+            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+          </button>
+
+          <!-- Wishlist Heart Button -->
+          <button onclick="openWishlistModal()" aria-label="Saved favorites" class="relative w-10 h-10 rounded-full hover:bg-cream-200/80 flex items-center justify-center text-espresso-900 transition-colors">
+            <i class="fa-regular fa-heart text-base"></i>
+            <span id="wishlist-badge" class="hidden absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- User Profile Button -->
+          <button onclick="showToast('Signed in as Roeunsmost Member')" aria-label="User account" class="hidden sm:flex w-10 h-10 rounded-full hover:bg-cream-200/80 items-center justify-center text-espresso-900 transition-colors">
+            <i class="fa-regular fa-user text-base"></i>
+          </button>
+
+          <!-- Shopping Cart Button with Badge -->
+          <button onclick="openDrawer('cart')" aria-label="Open shopping cart" class="relative w-10 h-10 rounded-full hover:bg-cream-200/80 flex items-center justify-center text-espresso-900 transition-colors">
+            <i class="fa-solid fa-bag-shopping text-base"></i>
+            <span id="cart-badge" class="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amberbrand-500 text-espresso-900 text-[11px] font-bold flex items-center justify-center shadow-xs">
+              2
+            </span>
+          </button>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button onclick="toggleMobileMenu()" aria-label="Toggle menu" class="md:hidden w-10 h-10 rounded-full hover:bg-cream-200/80 flex items-center justify-center text-espresso-900 transition-colors">
+            <i class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Search Bar -->
+      <div id="search-bar-panel" class="hidden pb-4">
+        <div class="relative max-w-xl mx-auto">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-espresso-800/50 text-sm"></i>
+          <input
+            id="restaurant-search-input"
+            type="text"
+            oninput="handleSearchInput(this.value)"
+            placeholder="Search Khmer Lok Lak, Ramen, Dim Sum, Pho, Bibimbap..."
+            class="w-full pl-11 pr-10 py-3 rounded-full bg-white border border-cream-300 text-sm text-espresso-900 placeholder:text-espresso-800/45 focus:outline-none focus:ring-2 focus:ring-amberbrand-500 shadow-xs"
+          />
+          <button onclick="clearSearch()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-espresso-800/60 hover:text-espresso-900">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-cream-200 pt-3">
+        <div class="flex flex-col space-y-2 text-sm font-medium text-espresso-900">
+          <a href="#home" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl bg-cream-200/70 font-semibold">Home</a>
+          <a href="#restaurants" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl hover:bg-cream-200/50">Restaurants</a>
+          <a href="#about" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl hover:bg-cream-200/50">About</a>
+          <a href="#contact" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl hover:bg-cream-200/50">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative overflow-hidden bg-cream-100 pt-8 pb-14 lg:py-16">
+    <!-- Decorative Organic Warm Tan Blob on Right (matching reference aesthetic) -->
+    <div class="hidden lg:block absolute top-0 right-0 w-[44%] h-[92%] bg-[#ECD7B4] rounded-bl-[140px] pointer-events-none"></div>
+    <div class="lg:hidden absolute -top-10 -right-16 w-72 h-72 bg-[#ECD7B4]/70 rounded-full blur-2xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Left Side: Headline, Address Input & Trust Icons -->
+        <div class="lg:col-span-6 space-y-6 text-left z-10">
+          <div class="inline-flex items-center gap-2">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-amberbrand-700">
+              FOOD DELIVERY
+            </span>
+          </div>
+
+          <h1 class="font-serif font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.1] text-espresso-900 tracking-tight">
+            Good Food<br />
+            Delivered<br />
+            To Your Door
+          </h1>
+
+          <p class="text-espresso-800/75 text-base sm:text-lg max-w-md leading-relaxed">
+            Discover your favorite meals from the best local restaurants. Fast, fresh and always on time.
+          </p>
+
+          <!-- Address Input Pill with Circular Golden Submit Button -->
+          <form onsubmit="handleAddressSubmit(event)" class="max-w-md pt-1">
+            <div class="flex items-center bg-white rounded-full p-2 pl-5 shadow-soft border border-cream-200 focus-within:ring-2 focus-within:ring-amberbrand-500 transition-all">
+              <i class="fa-solid fa-location-dot text-espresso-800/60 mr-3 text-base"></i>
+              <input
+                id="delivery-address-input"
+                type="text"
+                placeholder="Enter your delivery address..."
+                class="w-full bg-transparent text-sm text-espresso-900 placeholder:text-espresso-800/45 focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Find food near address"
+                class="w-11 h-11 shrink-0 rounded-full bg-amberbrand-500 hover:bg-amberbrand-600 active:scale-95 text-espresso-900 flex items-center justify-center transition-all shadow-sm cursor-pointer"
+              >
+                <i class="fa-solid fa-arrow-right text-sm"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- 3 Hero Trust Badges -->
+          <div class="flex flex-wrap items-center gap-6 pt-2 text-xs sm:text-sm font-medium text-espresso-900/85">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-cream-200 flex items-center justify-center text-espresso-900">
+                <i class="fa-solid fa-motorcycle text-xs"></i>
+              </span>
+              <span>Fast Delivery</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-cream-200 flex items-center justify-center text-espresso-900">
+                <i class="fa-solid fa-leaf text-xs"></i>
+              </span>
+              <span>Fresh Food</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-cream-200 flex items-center justify-center text-espresso-900">
+                <i class="fa-solid fa-shield-halved text-xs"></i>
+              </span>
+              <span>Secure Payment</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Featured Grilled Cubed Meat Dish (Khmer Lok Lak Style) -->
+        <div class="lg:col-span-6 relative flex justify-center lg:justify-end z-10">
+          <div class="relative w-full max-w-[490px]">
+            
+            <!-- Handwritten "Fresh & Tasty" Accent -->
+            <div class="hidden sm:flex items-center gap-1.5 absolute -top-6 right-8 z-20 text-espresso-900 -rotate-6 select-none">
+              <span class="font-hand text-2xl font-bold tracking-wide">Fresh &amp; Tasty</span>
+              <svg class="w-6 h-6 text-espresso-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <!-- Main Platter Showcase Frame -->
+            <div class="relative rounded-[2.25rem] bg-white p-3 sm:p-4 shadow-float border border-cream-200/90">
+              <div class="relative aspect-[4/4.1] w-full rounded-[1.75rem] overflow-hidden bg-stone-100">
+                <!-- High-resolution overhead photo of grilled cubed beef with lettuce, sliced tomatoes, cucumber, red onion & dipping sauce -->
+                <img
+                  src="https://images.unsplash.com/photo-1625937286074-9ca519d5d9df?auto=format&fit=crop&w=1000&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x800/F4EDE0/26201B?text=Khmer+Beef+Lok+Lak+Platter';"
+                  alt="Grilled cubed beef platter with crisp lettuce, fresh tomatoes, cucumber slices, red onions, cilantro and pepper-lime dipping sauce"
+                  class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+                />
+
+                <!-- Subtle gradient vignette at bottom for legibility -->
+                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/55 via-black/15 to-transparent pointer-events-none"></div>
+
+                <!-- Interactive Signature Dish Quick-Order Pill -->
+                <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md">
+                  <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-amberbrand-700">Signature Khmer Dish</p>
+                    <p class="text-sm font-bold text-espresso-900">Grilled Cubed Beef Lok Lak</p>
+                  </div>
+                  <button
+                    onclick="addQuickItem('Signature Beef Lok Lak', 9.50, 'https://images.unsplash.com/photo-1625937286074-9ca519d5d9df?auto=format&fit=crop&w=400&q=80')"
+                    class="px-3.5 py-2 rounded-xl bg-amberbrand-500 hover:bg-amberbrand-600 text-espresso-900 text-xs font-bold transition-colors shrink-0 shadow-xs cursor-pointer"
+                  >
+                    + $9.50
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Pepper-Lime Dipping Sauce Badge (Top Left) -->
+            <div class="hidden sm:flex items-center gap-2.5 absolute -left-6 top-8 bg-white px-3.5 py-2.5 rounded-2xl shadow-lg border border-cream-200">
+              <div class="w-9 h-9 rounded-full bg-amberbrand-500/20 flex items-center justify-center text-amberbrand-700">
+                <i class="fa-solid fa-bowl-food text-sm"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-espresso-900">Kampot Pepper Dip</p>
+                <p class="text-[11px] text-espresso-800/65">Fresh garden veggies</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATEGORY ROW (6 CIRCULAR ICONS) ==================== -->
+  <section class="bg-white py-12 border-b border-cream-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Optional Active Filter Indicator -->
+      <div id="category-filter-bar" class="hidden mb-6 flex items-center justify-between bg-cream-100 px-4 py-2.5 rounded-2xl border border-cream-200">
+        <p class="text-sm text-espresso-900">
+          Showing restaurants for: <span id="active-category-label" class="font-bold text-amberbrand-700">All</span>
+        </p>
+        <button onclick="selectCategory('All')" class="text-xs font-semibold text-espresso-900 hover:text-amberbrand-700 underline">
+          Show All 8 Restaurants
+        </button>
+      </div>
+
+      <!-- 6 Circular Category Items -->
+      <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-5">
+        <!-- Rendered dynamically by JS for clean interactivity -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== POPULAR RESTAURANTS (8 CARDS) ==================== -->
+  <section id="restaurants" class="bg-cream-50 py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-espresso-900 tracking-tight">
+            Popular Restaurants
+          </h2>
+          <p class="text-sm text-espresso-800/65 mt-1">
+            Curated Asian favorites across Phnom Penh &amp; beyond
+          </p>
+        </div>
+
+        <button
+          onclick="selectCategory('All')"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-espresso-900 hover:text-amberbrand-600 transition-colors cursor-pointer"
+        >
+          <span>View All</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+
+      <!-- 8-Card Responsive Grid (4 Columns x 2 Rows on Desktop) -->
+      <div id="restaurants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 8 Restaurant cards rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="no-results-box" class="hidden text-center py-14 bg-white rounded-3xl border border-cream-200 mt-6">
+        <div class="w-14 h-14 rounded-full bg-cream-100 mx-auto flex items-center justify-center text-amberbrand-600 mb-3">
+          <i class="fa-solid fa-utensils text-xl"></i>
+        </div>
+        <h3 class="font-serif font-bold text-xl text-espresso-900">No matching restaurants found</h3>
+        <p class="text-sm text-espresso-800/65 mt-1 mb-4">Try clearing your search or viewing all 8 featured restaurants.</p>
+        <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-full bg-amberbrand-500 hover:bg-amberbrand-600 text-espresso-900 text-sm font-semibold transition-colors">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HEALTHY CHOICES DELIVERED (UNCHANGED) ==================== -->
+  <section class="bg-cream-50 pb-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#F5EBDC] via-[#F2E4CE] to-[#E6CFAF] shadow-soft border border-cream-200">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          
+          <!-- Left Text Content (Unchanged) -->
+          <div class="lg:col-span-6 p-8 sm:p-12 lg:p-14 space-y-5 z-10">
+            <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.15] text-espresso-900">
+              Healthy Choices<br />
+              Delivered
+            </h2>
+            <p class="text-espresso-800/80 text-sm sm:text-base max-w-md leading-relaxed">
+              Fresh, nutritious and delicious meals for a better you.
+            </p>
+            <div class="pt-1">
+              <button
+                onclick="addQuickItem('Crispy Chicken & Avocado Grain Bowl', 11.25, 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80')"
+                class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-amberbrand-500 hover:bg-amberbrand-600 active:scale-95 text-espresso-900 font-semibold text-sm shadow-sm transition-all cursor-pointer"
+              >
+                <span>Order Healthy</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Overhead Salad Bowl Photo -->
+          <div class="lg:col-span-6 relative h-64 sm:h-80 lg:h-full min-h-[290px] flex items-center justify-center p-6 lg:p-8">
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden shadow-xl border-4 border-white/80">
+              <img
+                src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x600/F4EDE0/26201B?text=Healthy+Salad+Bowl';"
+                alt="Fresh nutritious grain salad bowl with greens, tomatoes, avocado and protein"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4-COLUMN TRUST / SERVICE STRIP ==================== -->
+  <section id="about" class="bg-cream-100 py-12 border-t border-cream-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Feature 1 -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 shrink-0 rounded-full bg-cream-200 flex items-center justify-center text-espresso-900">
+            <i class="fa-solid fa-bolt text-amberbrand-600 text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-espresso-900">Fast Delivery</h3>
+            <p class="text-xs sm:text-sm text-espresso-800/65 mt-1 leading-relaxed">
+              Get your food in 30 minutes or less.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 shrink-0 rounded-full bg-cream-200 flex items-center justify-center text-espresso-900">
+            <i class="fa-solid fa-shield-halved text-amberbrand-600 text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-espresso-900">Secure Payment</h3>
+            <p class="text-xs sm:text-sm text-espresso-800/65 mt-1 leading-relaxed">
+              100% secure transactions.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 shrink-0 rounded-full bg-cream-200 flex items-center justify-center text-espresso-900">
+            <i class="fa-solid fa-headset text-amberbrand-600 text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-espresso-900">24/7 Support</h3>
+            <p class="text-xs sm:text-sm text-espresso-800/65 mt-1 leading-relaxed">
+              We're here to help anytime.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 shrink-0 rounded-full bg-cream-200 flex items-center justify-center text-espresso-900">
+            <i class="fa-solid fa-seedling text-amberbrand-600 text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-espresso-900">Fresh Ingredients</h3>
+            <p class="text-xs sm:text-sm text-espresso-800/65 mt-1 leading-relaxed">
+              Quality meals from trusted restaurants.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DARK ESPRESSO FOOTER ==================== -->
+  <footer id="contact" class="relative bg-espresso-900 text-cream-100 pt-16 pb-10 overflow-hidden">
+    <!-- Subtle Decorative Botanical Leaf Line-Art (Bottom Right like Reference) -->
+    <svg class="hidden sm:block absolute bottom-8 right-6 w-28 h-28 text-amberbrand-500/25 pointer-events-none" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M20 110 C45 80, 75 50, 105 15" stroke-linecap="round"/>
+      <path d="M55 75 C40 60, 42 40, 62 32 C68 50, 64 65, 55 75 Z"/>
+      <path d="M75 52 C88 45, 105 50, 108 68 C92 70, 80 62, 75 52 Z"/>
+      <path d="M38 92 C24 84, 22 66, 38 56 C46 70, 44 82, 38 92 Z"/>
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Col 1: Brand Info (4 cols) -->
+        <div class="lg:col-span-4 space-y-4">
+          <a href="#home" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amberbrand-500 flex items-center justify-center text-espresso-900">
+              <i class="fa-solid fa-utensils text-base"></i>
+            </div>
+            <span class="font-serif font-bold text-xl text-white">
+              QuickBite Roeunsmost
+            </span>
+          </a>
+          <p class="text-sm text-cream-200/70">
+            Good Food, Good Mood. Authentic Khmer and Asian cuisine delivered fresh to your doorstep.
+          </p>
+          <!-- Social Links -->
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#contact" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amberbrand-500 hover:text-espresso-900 flex items-center justify-center text-sm transition-colors">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#contact" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amberbrand-500 hover:text-espresso-900 flex items-center justify-center text-sm transition-colors">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="#contact" aria-label="Twitter" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amberbrand-500 hover:text-espresso-900 flex items-center justify-center text-sm transition-colors">
+              <i class="fa-brands fa-twitter"></i>
+            </a>
+            <a href="#contact" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amberbrand-500 hover:text-espresso-900 flex items-center justify-center text-sm transition-colors">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="#contact" aria-label="TikTok" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amberbrand-500 hover:text-espresso-900 flex items-center justify-center text-sm transition-colors">
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Links (2 cols — matching Navbar without Categories) -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-semibold text-sm uppercase tracking-wider text-white">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-cream-200/70">
+            <li><a href="#home" class="hover:text-amberbrand-400 transition-colors">Home</a></li>
+            <li><a href="#restaurants" class="hover:text-amberbrand-400 transition-colors">Restaurants</a></li>
+            <li><a href="#about" class="hover:text-amberbrand-400 transition-colors">About</a></li>
+            <li><a href="#contact" class="hover:text-amberbrand-400 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Updated 6 Categories (2 cols) -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-semibold text-sm uppercase tracking-wider text-white">Categories</h4>
+          <ul class="space-y-2.5 text-sm text-cream-200/70">
+            <li><button onclick="jumpToCategory('Khmer Food')" class="hover:text-amberbrand-400 transition-colors text-left">Khmer Food</button></li>
+            <li><button onclick="jumpToCategory('Japan Food')" class="hover:text-amberbrand-400 transition-colors text-left">Japan Food</button></li>
+            <li><button onclick="jumpToCategory('China Food')" class="hover:text-amberbrand-400 transition-colors text-left">China Food</button></li>
+            <li><button onclick="jumpToCategory('Korea Food')" class="hover:text-amberbrand-400 transition-colors text-left">Korea Food</button></li>
+            <li><button onclick="jumpToCategory('Vietnam Food')" class="hover:text-amberbrand-400 transition-colors text-left">Vietnam Food</button></li>
+            <li><button onclick="jumpToCategory('Drinks')" class="hover:text-amberbrand-400 transition-colors text-left">Drinks</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Newsletter Subscription (4 cols) -->
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="font-semibold text-sm uppercase tracking-wider text-white">Subscribe to our newsletter</h4>
+          <p class="text-sm text-cream-200/70 leading-relaxed">
+            Get the latest updates, new restaurants and exclusive offers.
+          </p>
+          <form onsubmit="handleNewsletterSubmit(event)" class="pt-1">
+            <div class="flex items-center bg-white/10 rounded-full p-1.5 pl-4 border border-white/15 focus-within:border-amberbrand-500 transition-colors">
+              <input
+                id="newsletter-email"
+                type="email"
+                required
+                placeholder="Your email address"
+                class="w-full bg-transparent text-sm text-white placeholder:text-cream-200/50 focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Subscribe"
+                class="w-10 h-10 shrink-0 rounded-full bg-amberbrand-500 hover:bg-amberbrand-600 text-espresso-900 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-200/55">
+        <p>&copy; 2026 QuickBite Roeunsmost. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#contact" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#contact" class="hover:text-white transition-colors">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER CART / CHECKOUT / TRACKING DRAWER ==================== -->
+  <!-- Inspired directly by the 4 right-side workflow cards in the reference UI -->
+  <div id="drawer-backdrop" onclick="closeDrawer()" class="fixed inset-0 bg-espresso-950/50 backdrop-blur-xs z-50 hidden opacity-0 drawer-backdrop"></div>
+  
+  <aside id="order-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream-50 z-50 shadow-2xl translate-x-full drawer-panel flex flex-col">
+    
+    <!-- Drawer Top Header -->
+    <div class="px-6 py-5 bg-white border-b border-cream-200 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button id="drawer-back-btn" onclick="handleDrawerBack()" class="w-8 h-8 rounded-full hover:bg-cream-100 flex items-center justify-center text-espresso-900 transition-colors">
+          <i class="fa-solid fa-arrow-left text-sm"></i>
+        </button>
+        <h3 id="drawer-title" class="font-bold text-lg text-espresso-900">Cart (2)</h3>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Quick Switch to Live Order Tracker -->
+        <button onclick="setDrawerStep('tracking')" title="Track Active Order" class="px-3 py-1.5 rounded-full bg-cream-100 hover:bg-cream-200 text-xs font-semibold text-espresso-900 transition-colors">
+          <i class="fa-solid fa-motorcycle text-amberbrand-600 mr-1"></i> Track
+        </button>
+        <button onclick="closeDrawer()" aria-label="Close drawer" class="w-8 h-8 rounded-full hover:bg-cream-100 flex items-center justify-center text-espresso-900">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Dynamic Body -->
+    <div id="drawer-body" class="flex-1 overflow-y-auto p-6">
+      <!-- Populated dynamically by JS for steps: 'cart', 'checkout', 'placed', 'tracking' -->
+    </div>
+
+  </aside>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. CATEGORY DATA (6 Circular Icons as requested)
+    const categories = [
+      {
+        id: 'Khmer Food',
+        name: 'Khmer Food',
+        emoji: '🍛',
+        bg: 'bg-[#F8EAD4]'
+      },
+      {
+        id: 'Japan Food',
+        name: 'Japan Food',
+        emoji: '🍣',
+        bg: 'bg-[#F8EAD4]'
+      },
+      {
+        id: 'China Food',
+        name: 'China Food',
+        emoji: '🥟',
+        bg: 'bg-[#F8EAD4]'
+      },
+      {
+        id: 'Korea Food',
+        name: 'Korea Food',
+        emoji: '🍲',
+        bg: 'bg-[#F8EAD4]'
+      },
+      {
+        id: 'Vietnam Food',
+        name: 'Vietnam Food',
+        emoji: '🍜',
+        bg: 'bg-[#F8EAD4]'
+      },
+      {
+        id: 'Drinks',
+        name: 'Drinks',
+        emoji: '🧋',
+        bg: 'bg-[#F8EAD4]'
+      }
+    ];
+
+    // 2. POPULAR RESTAURANTS DATA (Exactly 8 Asian-themed cards matching the card design)
+    const restaurants = [
+      {
+        id: 1,
+        name: 'Angkor Spice Kitchen',
+        category: 'Khmer Food',
+        subtitle: 'Khmer Food · Lok Lak & Amok',
+        rating: 4.9,
+        reviews: 312,
+        time: '20-30 min',
+        freeDeliveryOver: 15,
+        priceTier: '$$',
+        signatureDish: 'Beef Lok Lak Platter',
+        dishPrice: 9.50,
+        image: 'https://images.unsplash.com/photo-1625937286074-9ca519d5d9df?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 2,
+        name: 'Phnom Penh Grill & Skewers',
+        category: 'Khmer Food',
+        subtitle: 'Khmer Food · Street BBQ',
+        rating: 4.7,
+        reviews: 198,
+        time: '25-35 min',
+        freeDeliveryOver: 12,
+        priceTier: '$',
+        signatureDish: 'Lemongrass Beef Skewers',
+        dishPrice: 7.50,
+        image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 3,
+        name: 'Sakura Sushi & Bento',
+        category: 'Japan Food',
+        subtitle: 'Japan Food · Sushi & Rolls',
+        rating: 4.8,
+        reviews: 245,
+        time: '20-30 min',
+        freeDeliveryOver: 20,
+        priceTier: '$$$',
+        signatureDish: 'Salmon Nigiri & Roll Set',
+        dishPrice: 13.99,
+        image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 4,
+        name: 'Tokyo Tonkotsu Ramen',
+        category: 'Japan Food',
+        subtitle: 'Japan Food · Noodles & Gyoza',
+        rating: 4.7,
+        reviews: 184,
+        time: '25-35 min',
+        freeDeliveryOver: 15,
+        priceTier: '$$',
+        signatureDish: 'Chashu Pork Ramen Bowl',
+        dishPrice: 11.50,
+        image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 5,
+        name: 'Golden Dragon Dim Sum',
+        category: 'China Food',
+        subtitle: 'China Food · Cantonese Dumplings',
+        rating: 4.8,
+        reviews: 276,
+        time: '25-40 min',
+        freeDeliveryOver: 18,
+        priceTier: '$$',
+        signatureDish: 'Bamboo Basket Dim Sum',
+        dishPrice: 10.75,
+        image: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 6,
+        name: 'Sichuan Wok & Noodles',
+        category: 'China Food',
+        subtitle: 'China Food · Stir-Fry & Wok',
+        rating: 4.6,
+        reviews: 163,
+        time: '20-30 min',
+        freeDeliveryOver: 15,
+        priceTier: '$$',
+        signatureDish: 'Spicy Kung Pao Noodles',
+        dishPrice: 9.80,
+        image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 7,
+        name: 'Seoul Bibimbap & Grill',
+        category: 'Korea Food',
+        subtitle: 'Korea Food · Korean BBQ',
+        rating: 4.9,
+        reviews: 290,
+        time: '25-35 min',
+        freeDeliveryOver: 20,
+        priceTier: '$$',
+        signatureDish: 'Stone Bowl Beef Bibimbap',
+        dishPrice: 12.25,
+        image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 8,
+        name: 'Saigon Pho & Fresh Rolls',
+        category: 'Vietnam Food',
+        subtitle: 'Vietnam Food · Noodles & Drinks',
+        rating: 4.8,
+        reviews: 221,
+        time: '15-25 min',
+        freeDeliveryOver: 12,
+        priceTier: '$',
+        signatureDish: 'Hanoi Beef Pho & Iced Coffee',
+        dishPrice: 8.90,
+        image: 'https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    // 3. STATE MANAGEMENT
+    let selectedCategory = 'All';
+    let searchQuery = '';
+    let wishlist = new Set([1, 3]);
+    let drawerStep = 'cart'; // 'cart' | 'checkout' | 'placed' | 'tracking'
+    let customerName = 'Roeunsmost';
+    let deliveryAddress = 'Street 271, Toul Kork, Phnom Penh';
+
+    let cart = [
+      {
+        id: 'lok-lak',
+        name: 'Grilled Cubed Beef Lok Lak',
+        price: 9.50,
+        qty: 1,
+        image: 'https://images.unsplash.com/photo-1625937286074-9ca519d5d9df?auto=format&fit=crop&w=300&q=80'
+      },
+      {
+        id: 'iced-tea',
+        name: 'Brown Sugar Boba Milk Tea',
+        price: 3.50,
+        qty: 1,
+        image: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=300&q=80'
+      }
+    ];
+
+    // 4. RENDER CATEGORIES (6 Circular Icons)
+    function renderCategories() {
+      const grid = document.getElementById('category-grid');
+      grid.innerHTML = categories.map(cat => {
+        const isActive = selectedCategory === cat.id;
+        return `
+          <button
+            onclick="selectCategory('${cat.id}')"
+            class="group flex flex-col items-center text-center p-3 rounded-3xl transition-all duration-200 cursor-pointer ${isActive ? 'bg-cream-100 ring-2 ring-amberbrand-500 shadow-xs' : 'hover:bg-cream-50'}"
+          >
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full ${cat.bg} flex items-center justify-center text-4xl sm:text-[2.6rem] shadow-xs group-hover:scale-105 transition-transform duration-200 border ${isActive ? 'border-amberbrand-500' : 'border-transparent'}">
+              <span>${cat.emoji}</span>
+            </div>
+            <h3 class="font-bold text-sm sm:text-base text-espresso-900 mt-3.5 group-hover:text-amberbrand-700 transition-colors">
+              ${cat.name}
+            </h3>
+            <span class="inline-flex items-center gap-1 text-xs font-medium text-espresso-800/60 group-hover:text-espresso-900 mt-1">
+              Shop Now <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-0.5 transition-transform"></i>
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 5. RENDER 8 POPULAR RESTAURANT CARDS
+    function renderRestaurants() {
+      const grid = document.getElementById('restaurants-grid');
+      const noResults = document.getElementById('no-results-box');
+      const filterBar = document.getElementById('category-filter-bar');
+      const activeCatLabel = document.getElementById('active-category-label');
+
+      // Update active category bar
+      if (selectedCategory !== 'All') {
+        filterBar.classList.remove('hidden');
+        activeCatLabel.textContent = selectedCategory;
+      } else {
+        filterBar.classList.add('hidden');
+      }
+
+      // Filter logic (Note: 'Drinks' highlights Saigon Pho & Fresh Rolls + adds drink quick-pick)
+      const filtered = restaurants.filter(r => {
+        const matchesCat =
+          selectedCategory === 'All' ||
+          r.category === selectedCategory ||
+          (selectedCategory === 'Drinks' && r.subtitle.toLowerCase().includes('drinks'));
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          r.name.toLowerCase().includes(q) ||
+          r.subtitle.toLowerCase().includes(q) ||
+          r.signatureDish.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+
+      noResults.classList.add('hidden');
+      grid.innerHTML = filtered.map(r => {
+        const isFav = wishlist.has(r.id);
+        return `
+          <article class="group bg-white rounded-3xl overflow-hidden shadow-card hover:shadow-soft border border-cream-200/80 transition-all duration-300 flex flex-col">
+            <!-- Top Image Container -->
+            <div class="relative aspect-[16/11] w-full overflow-hidden bg-cream-100">
+              <img
+                src="${r.image}"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x420/F4EDE0/26201B?text=${encodeURIComponent(r.name)}';"
+                alt="${r.name}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <!-- Heart Wishlist Button -->
+              <button
+                onclick="toggleWishlist(${r.id}, event)"
+                aria-label="Favorite ${r.name}"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow-sm flex items-center justify-center transition-transform active:scale-90 cursor-pointer"
+              >
+                <i class="${isFav ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart text-espresso-900'} text-xs"></i>
+              </button>
+
+              <!-- Quick Add Dish Pill on Hover / Tap -->
+              <button
+                onclick="addQuickItem('${r.signatureDish.replace(/'/g, "\\'")}', ${r.dishPrice}, '${r.image}')"
+                class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-espresso-900/90 hover:bg-amberbrand-500 text-white hover:text-espresso-900 text-[11px] font-semibold backdrop-blur-xs transition-colors shadow-sm cursor-pointer"
+              >
+                + ${r.signatureDish.split(' ')[0]} ($${r.dishPrice.toFixed(2)})
+              </button>
+            </div>
+
+            <!-- Card Details (Matching Reference Card Layout) -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-base text-espresso-900 group-hover:text-amberbrand-700 transition-colors line-clamp-1">
+                  ${r.name}
+                </h3>
+                <p class="text-xs text-espresso-800/60 mt-0.5 line-clamp-1">
+                  ${r.subtitle}
+                </p>
+
+                <!-- Rating Row -->
+                <div class="flex items-center gap-1.5 mt-2.5 text-xs">
+                  <div class="flex items-center text-amberbrand-500 text-[11px]">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                  </div>
+                  <span class="font-bold text-espresso-900">${r.rating}</span>
+                  <span class="text-espresso-800/50">(${r.reviews})</span>
+                </div>
+              </div>
+
+              <!-- Meta Footer Row: Time, Delivery Threshold & Price Tier -->
+              <div class="mt-3 pt-3 border-t border-cream-100 flex items-center justify-between text-xs text-espresso-800/70">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-1.5">
+                    <i class="fa-regular fa-clock text-espresso-800/50"></i>
+                    <span>${r.time}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-bag-shopping text-espresso-800/50"></i>
+                    <span>Free delivery over $${r.freeDeliveryOver}</span>
+                  </div>
+                </div>
+                <span class="font-semibold text-espresso-800/60 self-end">${r.priceTier}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 6. INTERACTIVE FILTER & SEARCH HANDLERS
+    function selectCategory(catId) {
+      if (catId === 'Drinks') {
+        // Also offer quick drink selection toast
+        showToast('Showing Drinks & Refreshments');
+      }
+      selectedCategory = (selectedCategory === catId && catId !== 'All') ? 'All' : catId;
+      renderCategories();
+      renderRestaurants();
+    }
+
+    function jumpToCategory(catId) {
+      selectedCategory = catId;
+      renderCategories();
+      renderRestaurants();
+      document.getElementById('restaurants').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleSearchBar() {
+      const panel = document.getElementById('search-bar-panel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        document.getElementById('restaurant-search-input').focus();
+      }
+    }
+
+    function handleSearchInput(val) {
+      searchQuery = val;
+      renderRestaurants();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('restaurant-search-input').value = '';
+      renderRestaurants();
+    }
+
+    function resetAllFilters() {
+      selectedCategory = 'All';
+      searchQuery = '';
+      const inp = document.getElementById('restaurant-search-input');
+      if (inp) inp.value = '';
+      renderCategories();
+      renderRestaurants();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // 7. WISHLIST HANDLER
+    function toggleWishlist(id, event) {
+      event.stopPropagation();
+      if (wishlist.has(id)) {
+        wishlist.delete(id);
+        showToast('Removed from favorites');
+      } else {
+        wishlist.add(id);
+        showToast('Saved to your favorites');
+      }
+      updateWishlistBadge();
+      renderRestaurants();
+    }
+
+    function updateWishlistBadge() {
+      const badge = document.getElementById('wishlist-badge');
+      if (wishlist.size > 0) {
+        badge.textContent = wishlist.size;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function openWishlistModal() {
+      showToast(`You have ${wishlist.size} favorite restaurants saved`);
+      document.getElementById('restaurants').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 8. HERO ADDRESS & NEWSLETTER HANDLERS
+    function handleAddressSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('delivery-address-input');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('Please enter your delivery address first');
+        input.focus();
+        return;
+      }
+      deliveryAddress = val;
+      showToast(`Delivery set to: ${val}`);
+      document.getElementById('restaurants').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      if (emailInput.value.trim()) {
+        showToast('Subscribed to QuickBite Roeunsmost updates!');
+        emailInput.value = '';
+      }
+    }
+
+    // 9. CART & DRAWER WORKFLOW (Cart -> Checkout -> Order Placed -> Track Your Order)
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('cart-badge');
+      badge.textContent = totalItems;
+      badge.style.display = totalItems > 0 ? 'flex' : 'none';
+    }
+
+    function addQuickItem(name, price, image) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: 'item-' + Date.now(),
+          name,
+          price,
+          qty: 1,
+          image
+        });
+      }
+      updateCartBadge();
+      showToast(`Added "${name}" to cart`);
+    }
+
+    function updateQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartBadge();
+      renderDrawer();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartBadge();
+      renderDrawer();
+    }
+
+    function openDrawer(step = 'cart') {
+      drawerStep = step;
+      renderDrawer();
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('order-drawer');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeDrawer() {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('order-drawer');
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    function setDrawerStep(step) {
+      drawerStep = step;
+      renderDrawer();
+    }
+
+    function handleDrawerBack() {
+      if (drawerStep === 'checkout') {
+        setDrawerStep('cart');
+      } else if (drawerStep === 'placed' || drawerStep === 'tracking') {
+        setDrawerStep('cart');
+      } else {
+        closeDrawer();
+      }
+    }
+
+    function submitCheckoutForm(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('checkout-name')?.value.trim();
+      const addrVal = document.getElementById('checkout-addr')?.value.trim();
+      if (nameVal) customerName = nameVal;
+      if (addrVal) deliveryAddress = addrVal;
+      setDrawerStep('placed');
+    }
+
+    function renderDrawer() {
+      const titleEl = document.getElementById('drawer-title');
+      const bodyEl = document.getElementById('drawer-body');
+      const totalCount = cart.reduce((s, i) => s + i.qty, 0);
+
+      // STEP 1: CART
+      if (drawerStep === 'cart') {
+        titleEl.textContent = `Cart (${totalCount})`;
+        if (cart.length === 0) {
+          bodyEl.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-12">
+              <div class="w-16 h-16 rounded-full bg-cream-200 flex items-center justify-center text-amberbrand-600 mb-4">
+                <i class="fa-solid fa-bag-shopping text-2xl"></i>
+              </div>
+              <h4 class="font-serif font-bold text-xl text-espresso-900">Your cart is empty</h4>
+              <p class="text-sm text-espresso-800/65 mt-1 mb-6 max-w-xs">
+                Explore Khmer, Japanese, Chinese, Korean &amp; Vietnamese dishes to start your order.
+              </p>
+              <button onclick="closeDrawer()" class="px-6 py-3 rounded-full bg-amberbrand-500 hover:bg-amberbrand-600 text-espresso-900 font-semibold text-sm">
+                Browse Menu
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const deliveryFee = subtotal >= 15 ? 0 : 2.50;
+        const total = subtotal + deliveryFee;
+
+        bodyEl.innerHTML = `
+          <div class="space-y-4">
+            ${cart.map((item, idx) => `
+              <div class="flex items-center gap-3.5 bg-white p-3.5 rounded-2xl border border-cream-200 shadow-xs">
+                <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-cream-100" />
+                <div class="flex-1 min-w-0">
+                  <h4 class="font-semibold text-sm text-espresso-900 truncate">${item.name}</h4>
+                  <p class="text-xs font-bold text-amberbrand-700 mt-0.5">$${(item.price * item.qty).toFixed(2)}</p>
+                  <div class="inline-flex items-center gap-3 mt-2 bg-cream-100 rounded-full px-2.5 py-1">
+                    <button onclick="updateQty(${idx}, -1)" class="text-xs text-espresso-900 hover:text-amberbrand-700 w-4 h-4 flex items-center justify-center cursor-pointer">-</button>
+                    <span class="text-xs font-bold text-espresso-900">${item.qty}</span>
+                    <button onclick="updateQty(${idx}, 1)" class="text-xs text-espresso-900 hover:text-amberbrand-700 w-4 h-4 flex items-center justify-center cursor-pointer">+</button>
+                  </div>
+                </div>
+                <button onclick="removeCartItem(${idx})" aria-label="Remove item" class="text-espresso-800/40 hover:text-rose-500 p-1.5 transition-colors cursor-pointer">
+                  <i class="fa-regular fa-trash-can text-sm"></i>
+                </button>
+              </div>
+            `).join('')}
+
+            <!-- Summary Card -->
+            <div class="bg-white p-5 rounded-2xl border border-cream-200 space-y-2.5 text-sm mt-6">
+              <div class="flex justify-between text-espresso-800/70">
+                <span>Subtotal</span>
+                <span class="font-medium text-espresso-900">$${subtotal.toFixed(2)}</span>
+              </div>
+              <div class="flex justify-between text-espresso-800/70">
+                <span>Delivery Fee</span>
+                <span class="font-medium text-espresso-900">${deliveryFee === 0 ? 'Free' : '$' + deliveryFee.toFixed(2)}</span>
+              </div>
+              <div class="pt-2.5 border-t border-cream-200 flex justify-between font-bold text-base text-espresso-900">
+                <span>Total</span>
+                <span>$${total.toFixed(2)}</span>
+              </div>
+            </div>
+
+            <button
+              onclick="setDrawerStep('checkout')"
+              class="w-full py-3.5 rounded-full bg-amberbrand-500 hover:bg-amberbrand-600 text-espresso-900 font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer mt-4"
+            >
+              <span>Proceed to Checkout</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+        `;
+      }
+
+      // STEP 2: CHECKOUT (Matches Reference Checkout Panel)
+      else if (drawerStep === 'checkout') {
+        titleEl.textContent = 'Checkout';
+        bodyEl.innerHTML = `
+          <form onsubmit="submitCheckoutForm(event)" class="space-y-5">
+            <!-- Stepper Indicator -->
+            <div class="flex items-center justify-between text-xs font-semibold bg-white p-3.5 rounded-2xl border border-cream-200">
+              <div class="flex items-center gap-1.5 text-espresso-900">
+                <span class="w-5 h-5 rounded-full bg-amberbrand-500 text-espresso-900 flex items-center justify-center text-[11px] font-bold">1</span>
+                <span>Shipping</span>
+              </div>
+              <span class="text-cream-300">—</span>
+              <div class="flex items-center gap-1.5 text-espresso-800/50">
+                <span class="w-5 h-5 rounded-full bg-cream-200 flex items-center justify-center text-[11px]">2</span>
+                <span>Payment</span>
+              </div>
+              <span class="text-cream-300">—</span>
+              <div class="flex items-center gap-1.5 text-espresso-800/50">
+                <span class="w-5 h-5 rounded-full bg-cream-200 flex items-center justify-center text-[11px]">3</span>
+                <span>Confirm</span>
+              </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-cream-200 space-y-4">
+              <h4 class="font-bold text-sm text-espresso-900">Shipping Address</h4>
+
+              <div>
+                <label class="block text-[11px] font-medium text-espresso-800/60 mb-1">Full Name</label>
+                <input id="checkout-name" type="text" required value="${customerName}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm text-espresso-900 focus:outline-none focus:border-amberbrand-500" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-medium text-espresso-800/60 mb-1">Delivery Address</label>
+                <input id="checkout-addr" type="text" required value="${deliveryAddress}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm text-espresso-900 focus:outline-none focus:border-amberbrand-500" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-medium text-espresso-800/60 mb-1">City</label>
+                  <input type="text" value="Phnom Penh" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm text-espresso-900 focus:outline-none focus:border-amberbrand-500" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-espresso-800/60 mb-1">Phone</label>
+                  <input type="text" value="+855 12 345 678" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm text-espresso-900 focus:outline-none focus:border-amberbrand-500" />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-full bg-amberbrand-500 hover:bg-amberbrand-600 text-espresso-900 font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer">
+              <span>Place Order Now</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </form>
+        `;
+      }
+
+      // STEP 3: ORDER PLACED CONFIRMATION (Matches Reference Order Placed Panel)
+      else if (drawerStep === 'placed') {
+        titleEl.textContent = 'Confirmation';
+        bodyEl.innerHTML = `
+          <div class="bg-white p-7 rounded-3xl border border-cream-200 text-center space-y-4 shadow-xs">
+            <div class="w-16 h-16 rounded-full bg-amberbrand-500/20 text-amberbrand-600 mx-auto flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <h4 class="font-serif font-bold text-2xl text-espresso-900">Order Placed!</h4>
+            <p class="text-xs text-espresso-800/70 leading-relaxed max-w-xs mx-auto">
+              Thank you for ordering with <span class="font-semibold text-espresso-900">QuickBite Roeunsmost</span>. Your meal is being prepared fresh.
+            </p>
+            <div class="py-3 px-4 rounded-2xl bg-cream-100">
+              <p class="text-[11px] uppercase tracking-wider text-espresso-800/60 font-semibold">Estimated Delivery</p>
+              <p class="text-lg font-bold text-espresso-900 mt-0.5">25 – 35 minutes</p>
+            </div>
+            <button onclick="setDrawerStep('tracking')" class="w-full py-3.5 rounded-full bg-amberbrand-500 hover:bg-amberbrand-600 text-espresso-900 font-bold text-sm transition-colors cursor-pointer">
+              Track Live Order
+            </button>
+            <p class="font-hand text-2xl text-espresso-900 pt-2">Enjoy your meal! ♡</p>
+          </div>
+        `;
+      }
+
+      // STEP 4: TRACK YOUR ORDER TIMELINE (Matches Reference Track Order Panel)
+      else if (drawerStep === 'tracking') {
+        titleEl.textContent = 'Track Your Order';
+        bodyEl.innerHTML = `
+          <div class="space-y-5">
+            <div class="bg-white p-5 rounded-3xl border border-cream-200 space-y-5">
+              <!-- Timeline Steps -->
+              <div class="relative pl-7 space-y-5 before:content-[''] before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-amberbrand-500/40">
+                <div class="relative">
+                  <span class="absolute -left-7 top-0.5 w-5 h-5 rounded-full bg-amberbrand-500 text-white flex items-center justify-center text-[10px]">
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                  <p class="text-sm font-bold text-espresso-900">Order Confirmed</p>
+                  <p class="text-xs text-espresso-800/55">10:24 AM · Angkor Spice Kitchen</p>
+                </div>
+
+                <div class="relative">
+                  <span class="absolute -left-7 top-0.5 w-5 h-5 rounded-full bg-amberbrand-500 text-white flex items-center justify-center text-[10px]">
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                  <p class="text-sm font-bold text-espresso-900">Preparing Your Food</p>
+                  <p class="text-xs text-espresso-800/55">10:32 AM · Freshly grilled to order</p>
+                </div>
+
+                <div class="relative">
+                  <span class="absolute -left-7 top-0.5 w-5 h-5 rounded-full bg-amberbrand-500 text-white flex items-center justify-center text-[10px] pulse-pin">
+                    <i class="fa-solid fa-motorcycle"></i>
+                  </span>
+                  <p class="text-sm font-bold text-espresso-900">Out for Delivery</p>
+                  <p class="text-xs text-amberbrand-700 font-medium">Arriving in 10 minutes</p>
+                </div>
+
+                <div class="relative opacity-50">
+                  <span class="absolute -left-7 top-0.5 w-5 h-5 rounded-full bg-cream-200 border border-cream-300"></span>
+                  <p class="text-sm font-semibold text-espresso-900">Delivered</p>
+                  <p class="text-xs text-espresso-800/55">${deliveryAddress}</p>
+                </div>
+              </div>
+
+              <!-- Stylized Map Card -->
+              <div class="relative h-36 rounded-2xl bg-[#EAE3D2] overflow-hidden border border-cream-200 p-4 flex flex-col justify-between">
+                <svg class="absolute inset-0 w-full h-full opacity-55" viewBox="0 0 300 140" fill="none">
+                  <path d="M0 40 H300 M0 100 H300 M80 0 V140 M220 0 V140" stroke="#FFFFFF" stroke-width="8"/>
+                  <path d="M80 100 L155 100 L155 40 L220 40" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="relative z-10 self-end bg-amberbrand-500 text-espresso-900 w-7 h-7 rounded-full flex items-center justify-center shadow-md">
+                  <i class="fa-solid fa-location-dot text-xs"></i>
+                </div>
+                <div class="relative z-10 bg-white/95 backdrop-blur-xs rounded-xl px-3 py-2 flex items-center gap-2.5 shadow-xs">
+                  <span class="w-7 h-7 rounded-full bg-amberbrand-500/20 text-amberbrand-700 flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-motorcycle"></i>
+                  </span>
+                  <div>
+                    <p class="text-xs font-bold text-espresso-900">Your order is on the way!</p>
+                    <p class="text-[11px] text-espresso-800/65">Courier: Dara S. · Arriving in 10 mins</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // 10. TOAST HELPER
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-espresso-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-white/10 transition-all duration-300';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-amberbrand-400"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    // INITIALIZE ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderRestaurants();
+      updateCartBadge();
+      updateWishlistBadge();
+    });
+  </script>
+</body>
+</html>
