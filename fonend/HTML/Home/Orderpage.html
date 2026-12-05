@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yummy KH - Your Order</title>
+  <link rel="stylesheet" href="../../CSS/common.css">
+  <link rel="stylesheet" href="../../CSS/Orderpage.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+  <div class="nav-links">
+    <a href="Mainpage.html">Home</a>
+    <a href="Mainpage.html#popular">Menu</a>
+    <a href="Mainpage.html#offers">Offers</a>
+  </div>
+  <div class="nav-icons">
+    <a class="favorite-link" href="Favoritepage.html" aria-label="View favorite dishes">♡<span class="badge favorite-badge" id="favorite-count" hidden>0</span></a>
+    <a href="Cartpage.html" class="cart-link">🛒<span class="badge">0</span></a>
+    <a class="avatar" href="Profilepage.html" aria-label="View profile" title="Profile">👤</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- Order status -->
+  <section class="card status">
+    <div class="check">✓</div>
+    <h2>Your Order is Ready! 🎉</h2>
+    <p class="muted">Order <strong id="order-id">#TH000000</strong></p>
+    <p class="muted">Your food is on the way for delivery.</p>
+
+    <div class="progress">
+      <div class="p-step done"><span>✓</span>Placed<small>10:24 AM</small></div>
+      <div class="p-step done"><span>✓</span>Preparing<small>10:27 AM</small></div>
+      <div class="p-step done"><span>✓</span>Ready<small>10:45 AM</small></div>
+      <div class="p-step"><span>🛵</span>Delivered</div>
+    </div>
+
+    <div class="status-btns">
+      <button class="btn">📍 Track Live</button>
+      <a href="Mainpage.html" class="btn btn-outline">Back to Home</a>
+    </div>
+  </section>
+
+  <!-- Order history -->
+  <section class="history">
+    <div class="history-head">
+      <h2>Order History</h2>
+      <div class="tabs">
+        <button class="tab active" data-filter="All">All</button>
+        <button class="tab" data-filter="Completed">Completed</button>
+        <button class="tab" data-filter="Processing">Processing</button>
+        <button class="tab" data-filter="Cancelled">Cancelled</button>
+      </div>
+    </div>
+
+    <div id="history-list"></div>
+  </section>
+</div>
+
+<footer><p>Yummy KH · Menu · About · Blog · Contact</p></footer>
+
+<script src="../../javascript/main.js"></script>
+<script>
+  // Show the latest order from payment
+  const last = JSON.parse(localStorage.getItem("tastehub_last_order"));
+  if (last) document.getElementById("order-id").textContent = last.id;
+
+  // Sample history (replace with real data from a server later)
+  const orders = [
+    { id: "#TH123456", date: "Dec 5, 2026 · 10:45 AM", status: "Completed", label: "Delivered", total: 16.97, img: "../../assets/image/biryani.jpg", items: "Chicken Biryani" },
+    { id: "#TH123455", date: "Dec 3, 2026 · 7:20 PM", status: "Processing", label: "Preparing", total: 14.50, img: "../../assets/image/pizza.jpg", items: "Margherita Pizza" },
+    { id: "#TH123454", date: "Nov 30, 2026 · 1:15 PM", status: "Cancelled", label: "Cancelled", total: 12.00, img: "../../assets/image/cake.jpg", items: "Chocolate Lava Cake" }
+  ];
+
+  function renderHistory(filter = "All") {
+    const list = orders.filter(o => filter === "All" || o.status === filter);
+    document.getElementById("history-list").innerHTML = list.map(o => `
+      <div class="card order-row">
+        <img src="${o.img}" alt="">
+        <div class="order-info">
+          <strong>${o.id}</strong><br>
+          <span class="muted">${o.items}</span><br>
+          <span class="muted">${o.date}</span>
+        </div>
+        <div class="order-right">
+          <span class="chip chip-${o.status.toLowerCase()}">${o.label}</span>
+          <strong>$${o.total.toFixed(2)}</strong>
+          <a href="#" class="link-orange">View Details →</a>
+        </div>
+      </div>
+    `).join("") || `<p class="muted">No orders found.</p>`;
+  }
+
+  document.querySelectorAll(".history .tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".history .tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      renderHistory(tab.dataset.filter);
+    });
+  });
+
+  renderHistory();
+</script>
+</body>
+</html>
